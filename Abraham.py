@@ -17,7 +17,7 @@ def decode_hex_message(hex_value, secret_key, filename):
         Reads the text file to retrieve the hidden message.
     """
 
-    from hex_validation import validate_hex
+    from hatim import validate_hex
 
     validate_hex(hex_value)
 
@@ -37,6 +37,3 @@ def decode_hex_message(hex_value, secret_key, filename):
         return "The secret file is empty."
 
     return message
-
-
-
