@@ -45,21 +45,20 @@ def main():
                 print(message)
                 break
         
-            play_again = input(
-                "\nWould you like to play again? (yes/no): "
-            ).strip().lower()
+        play_again = input(
+            "\nWould you like to play again? (yes/no): "
+        ).strip().lower()
             
-            if play_again == "no":
-                print("\nThanks for playing Read My Mind!")
-                break
+        if play_again == "yes":
+            print("\nWelcome Back!")
+            continue
 
-            elif play_again != "yes":
-                print("Welcome Back!")
-                break
-            else:
-                print("\nInvalid Choice, Shutting Down.")
-                break
-
+        elif play_again == "no":
+            print("\nThanks For Playing!")
+            break
+        else:
+            print("\nInvalid Choice, Shutting Down.")
+            break
 
 
 if __name__ == "__main__":
