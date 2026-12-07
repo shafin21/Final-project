@@ -18,7 +18,7 @@ def create_secret_file(message, filename):
     
     for word in words: 
         if format_message != "":
-            format_message += ""
+            format_message += " "
         format_message += word
         
     if format_message == "":
