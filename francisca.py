@@ -9,20 +9,13 @@ def evaluate_guess(user_guesses, target_value):
         str: A message indicating whether the user guessed correctly or
             triggered a specific game outcome or error message.
     """
-    attempts = 0
 
-    for guess in user_guesses:
-        if guess == "":
-            continue
+    if user_guesses[-1] == target_value:
+        return "Correct! You read my mind!"
 
-        attempts += 1
+    elif len(user_guesses) >= 3:
+        return "Game over! You ran out of attempts."
 
-        if guess == target_value:
-            return "Correct! You read my mind!"
-        elif attempts >= 3:
-            return "Game over! You ran out of attempts."
+    else:
+        return "You did not guess the secret value."
 
-    if attempts == 0:
-        return "No valid guesses were entered."
-
-    return "You did not guess the secret value."
