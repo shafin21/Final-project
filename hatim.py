@@ -1,32 +1,59 @@
 
 """Hatim Gawiesh
 GitHub: WorkingHatim
-Function: validate_hex
+Functions: generate_secret_hex, validate_hex, generate_hint
 """
 
-def validate_hex(user_input):
-    """Checks whether user input is a valid hexadecimal value.
+import random
+import re
 
-    Args:
-        user_input (str): The value entered by the user.
 
-    Returns:
-        bool: True if the hexadecimal value is valid.
+def generate_secret_hex(length=4):
+    """Generates a random hexadecimal key.
 
-    Raises:
-        ValueError: If the input is empty or invalid.
+    Primary author: Hatim.
+    Technique: None.
     """
+    characters = "0123456789ABCDEF"
 
-    valid_characters = "0123456789ABCDEFabcdef"
+    secret_hex = ""
 
-    if user_input == "":
-        raise ValueError("Input cannot be empty.")
+    for number in range(length):
+        secret_hex += random.choice(characters)
 
-    for character in user_input:
-        if character not in valid_characters:
-            raise ValueError("Invalid hexadecimal value.")
+    return secret_hex
 
-    return True
 
+def validate_hex(user_input, expected_length=4):
+    """Checks whether a guess is a valid hexadecimal key.
+
+    Primary author: Hatim.
+    Technique: Regular expressions.
+    """
+    pattern = rf"[0-9A-Fa-f]{{{expected_length}}}"
+
+    return re.fullmatch(pattern, user_input) is not None
+
+
+def generate_hint(target_hex):
+    """Creates a hint using the first, middle, and last digits.
+
+    Primary author: Hatim.
+    Technique: Sequence unpacking.
+    """
+    first, *middle, last = target_hex
+
+    if len(middle) >= 2 and middle[0] == middle[-1]:
+        middle_hint = "The first and last middle digits are the same."
+    elif len(middle) >= 2:
+        middle_hint = "The first and last middle digits are different."
+    else:
+        middle_hint = "There is only one middle digit."
+
+    return (
+        f"The first digit is {first}. "
+        f"The last digit is {last}. "
+        f"{middle_hint}"
+    )
 
 
