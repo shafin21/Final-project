@@ -1,30 +1,27 @@
-def create_secret_file(message, filename):
-    
-    """Creates a text file and saves a hidden message inside it.
-
-    Args:
-        message (str): The hidden message to save.
-        filename (str): The name of the text file.
-
-    Returns:
-        str: The name of the created text file.
-
-    Side effects:
-        Creates and writes to a text file.
+def create_secret_file(message, filename="secret.txt"):
     """
-
-    words = message.split()
-    format_message = ""
+    """
     
-    for word in words: 
-        if format_message != "":
-            format_message += " "
-        format_message += word
-        
-    if format_message == "":
-        format_message = "No hidden message"
-        
-    with open(filename, "w") as file:
-        file.write(format_message)
+    if not message.strip():
+        raise ValueError("The hidden message cannot be empty.")
+
+    with open(filename, "w", encoding="utf-8") as file:
+        file.write(message)
         
     return filename
+
+def load_secret_file(filename):
+    """
+    """
+    
+    try:
+        with open(filename, "r", encoding="utf-8") as file:
+            message = file.read()
+            
+        if not message:
+            raise ValueError("The hidden messgae file is empty.")
+        
+        return message
+    
+    except FileNotFoundError:
+        raise ValueError("The Hidden message file not found.")
