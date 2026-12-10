@@ -1,74 +1,16 @@
-from shafin import create_secret_file
-from hatim import validate_hex
-from francisca import evaluate_guess
-from Abraham import decode_hex_message
+import json
 
-def main():
-
-    filename = "secret.txt"
-    score = 0
-    round_number = 1
-    
-    while True:
-        round_number += 1
-        print(f"\n--- Starting Round {round_number} ---")
-
-        create_secret_file(
-            "Good job!! You found the secret message.",
-            filename
-        )
-
-        target_hex = "41"
-        secret_key = "01000001"
-        guesses = []
-
-        print("\nWelcome to Read My Mind!")
-        print("Guess the secret hexadecimal key.")
-        print("You have 3 attempts.")
-
-        while len(guesses) < 3:
-
-            guess = input("Enter your guess: ").strip()
-            print(f"Attempt {len(guesses) + 1} of 3")
-
-            try:
-                validate_hex(guess)
-            except ValueError as error:
-                print(error)
-                continue
-
-            guesses.append(guess)
-
-            result = evaluate_guess(guesses, target_hex)
-
-            print(result)
-            if guess != target_hex and len(guesses) < 3:
-                print("Hint: Hex uses digits 0-9 and letters A-F, and converts to 4-bit binary.")
-
-            if guess == target_hex:
-                message = decode_hex_message(
-                    guess, secret_key, filename
-                )
-                print(message)
-                score += 1
-                print(f"Current score: {score}")
-                break
-        
-        play_again = input(
-            "\nWould you like to play again? (yes/no): "
-        ).strip().lower()
-            
-            if play_again == "no":
-                print("\nThanks for playing Read My Mind!")
-                break
-
-            elif play_again != "yes":
-                print("Welcome Back!")
-                break
-            else:
-                print("\nInvalid Choice, Shutting Down.")
-                break
+from game import ReadMyMindGame
+from hatim import generate_secret_hex
 
 
-if __name__ == "__main__":
-    main()
+def load_game_data(filename="game_data.json"):
+    """Loads game settings from the JSON file.
+
+    Primary author: Group integration.
+    Technique: None.
+    """
+    with open(filename, "r", encoding="utf-8") as file:
+        game_data = json.load(file)
+
+    return game_data
