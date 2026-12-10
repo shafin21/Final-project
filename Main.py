@@ -1,42 +1,47 @@
-from shafin import create_secret_file
-from hatim import validate_hex
-from francisca import evaluate_guess
-from Abraham import decode_hex_message
+import json
+
+from game import ReadMyMindGame
+from hatim import generate_secret_hex
+
+
+def load_game_data(filename="game_data.json"):
+    """Loads game settings from the JSON file.
+
+    Primary author: Group integration.
+    Technique: None.
+    """
+    with open(filename, "r", encoding="utf-8") as file:
+        game_data = json.load(file)
+
+    return game_data
 
 def main():
-
-    filename = "secret.txt"
-    score = 0
-    round_number = 1
-    
-    while True:
-        round_number += 1
-        print(f"\n--- Starting Round {round_number} ---")
-
-        create_secret_file(
-            "Good job!! You found the secret message.",
-            filename
+    game_data = load_game_data()
+    play_again = "yes"
+    while play_again.lower() == "yes":
+        secret_hex = generate_secret_hex(
+            game_data ["key_length"]
         )
-
-        target_hex = "41"
-        secret_key = "01000001"
-        guesses = []
+        
+        game = ReadMyMindGame(
+            secret_hex,
+            game_data["message"],
+            game_data["max_attempts"],
+            game_data["secret_filename"]
+        )
 
         print("\nWelcome to Read My Mind!")
         print("Guess the secret hexadecimal key.")
-        print("You have 3 attempts.")
 
-        while len(guesses) < 3:
+        print(
+            f"The key contains {game_data['key_length']} digits."
+        )
 
-            guess = input("Enter your guess: ").strip()
-            print(f"Attempt {len(guesses) + 1} of 3")
+        print(f"You have {game.max_attempts} attempts.\n")
 
-            try:
-                validate_hex(guess)
-            except ValueError as error:
-                print(error)
-                continue
+        while not game.finished:
 
+<<<<<<< HEAD
             guesses.append(guess)
 
             result = evaluate_guess(guesses, target_hex)
@@ -106,3 +111,9 @@ except ValueError as error:
                 print("\n", error)
 
 print()
+=======
+            print(
+                f"Attempt {game.attempts + 1} "
+                f"of {game.max_attempts}"
+            )
+>>>>>>> 7c5d9cc6976440bbe9a802d724de89d319175e3a
