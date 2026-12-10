@@ -15,14 +15,23 @@ def load_game_data(filename="game_data.json"):
 
     return game_data
 
+
 def main():
+    """Runs the Read My Mind game.
+
+    Primary author: Group integration.
+    Technique: None.
+    """
     game_data = load_game_data()
+
     play_again = "yes"
+
     while play_again.lower() == "yes":
+
         secret_hex = generate_secret_hex(
-            game_data ["key_length"]
+            game_data["key_length"]
         )
-        
+
         game = ReadMyMindGame(
             secret_hex,
             game_data["message"],
@@ -41,46 +50,14 @@ def main():
 
         while not game.finished:
 
-<<<<<<< HEAD
-            guesses.append(guess)
+            print(
+                f"Attempt {game.attempts + 1} "
+                f"of {game.max_attempts}"
+            )
 
-            result = evaluate_guess(guesses, target_hex)
+            user_guess = input("Enter your guess: ")
 
-            print(result)
-            if guess != target_hex and len(guesses) < 3:
-                print("Hint: Hex uses digits 0-9 and letters A-F, and converts to 4-bit binary.")
-
-            if guess == target_hex:
-                message = decode_hex_message(
-                    guess, secret_key, filename
-                )
-                print(message)
-                score += 1
-                print(f"Current score: {score}")
-                break
-        
-        play_again = input(
-            "\nWould you like to play again? (yes/no): "
-        ).strip().lower()
-            
-        if play_again == "no":
-                print("\nThanks for playing Read My Mind!")
-                break
-
-        elif play_again != "yes":
-                print("Welcome Back!")
-                break
-        else:
-                print("\nInvalid Choice, Shutting Down.")
-                break
-
-
-if __name__ == "__main__":
-    main()
-    
-user_guess = input("Enter your guess: ")
-
-try:
+            try:
                 result = game.play_turn(user_guess)
 
                 print("\n" + result["feedback"])
@@ -107,13 +84,7 @@ try:
 
                     print(f"The secret key was: {secret_hex}")
 
-except ValueError as error:
+            except ValueError as error:
                 print("\n", error)
 
-print()
-=======
-            print(
-                f"Attempt {game.attempts + 1} "
-                f"of {game.max_attempts}"
-            )
->>>>>>> 7c5d9cc6976440bbe9a802d724de89d319175e3a
+            print()
