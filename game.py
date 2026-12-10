@@ -21,7 +21,7 @@ class ReadMyMindGame:
         
         self.attempts = 0
         self.score = 0
-        self.finsihed = False
+        self.finished = False
         self.won = False
         
         self.guess_history = []
