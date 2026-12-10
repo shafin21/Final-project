@@ -1,4 +1,28 @@
-from shafin import create_secrect_file
+from shafin import create_secret_file
+from Abraham import hex_to_binary, decode_hex_message
+from francisca import (
+    evaluate_guess
+    
+)
+from hatim import (
+    validate_hex,
+    generate_hint
+)
 
 class ReadMyMindGame:
-    def __init__(self, filename):
+    def __init__(self, secret_hex, message, max_attempts, filename):
+        self.secret_hex = secret_hex
+        self.message = message
+        self.max_attempts = max_attempts
+        self.filename = filename
+        
+        self.attempts = 0
+        self.score = 0
+        self.finsihed = False
+        self.won = False
+        
+        self.guess_history = []
+        self.feedback_history = []
+        self.attempt_history = []
+        
+        create_secret_file(message, filename)
