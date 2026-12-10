@@ -88,3 +88,30 @@ def main():
                 print("\n", error)
 
             print()
+
+
+        print("Your attempts ranked by score:")
+
+        ranked_attempts = game.get_ranked_attempts()
+
+        for attempt in ranked_attempts:
+            print(
+                f"Guess: {attempt['guess']} | "
+                f"Score: {attempt['score']}"
+            )
+
+        play_again = input(
+            "\nWould you like to play again? (yes/no): "
+        ).strip().lower()
+
+        while play_again not in ["yes", "no"]:
+            play_again = input(
+                "Please enter yes or no: "
+            ).strip().lower()
+
+    print("\nThanks for playing Read My Mind!")
+
+
+if __name__ == "__main__":
+    main()
+
