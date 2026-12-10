@@ -14,3 +14,13 @@ def load_game_data(filename="game_data.json"):
         game_data = json.load(file)
 
     return game_data
+
+def main():
+    game_data = load_game_data()
+    play_again = "yes"
+    while play_again.lower() == "yes":
+        secret_hex = generate_secret_hex(
+            game_data ["key_length"]
+        )
+        
+        game = ReadMyMindGame
