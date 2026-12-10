@@ -28,4 +28,16 @@ class ReadMyMindGame:
         self.feedback_history = []
         self.attempt_history = []
         
-        create_secret_file(message, filename)
+        create_secret_file(message, filename) 
+        
+        
+    def __str__(self):
+        """Displays the current game status.
+
+        Primary author: Group integration.
+        Technique: Magic methods.
+        """
+        return (
+            f"Attempts: {self.attempts}/{self.max_attempts}\n"
+            f"Score: {self.score}"
+        )
