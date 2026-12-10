@@ -85,3 +85,38 @@ def play_turn(self, user_guess):
         feedback_message = format_feedback(feedback)
 
         hint = None
+
+        if self.attempts == 2:
+            hint = generate_hint(self.secret_hex)
+
+        decoded_message = None
+
+        if feedback["exact"] == len(self.secret_hex):
+            self.won = True
+            self.finished = True
+
+            decoded_message = decode_hex_message(
+                user_guess,
+                self.secret_key,
+                self.filename
+            )
+
+        elif self.attempts >= self.max_attempts:
+            self.finished = True
+
+        return {
+            "feedback": feedback_message,
+            "possible_count": len(possible_keys),
+            "hint": hint,
+            "won": self.won,
+            "finished": self.finished,
+            "message": decoded_message
+        }
+
+def get_ranked_attempts(self):
+        """Returns the player's guesses ranked by score.
+
+        Primary author: Group integration.
+        Technique: None.
+        """
+        return rank_attempts(self.attempt_history)
