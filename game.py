@@ -41,7 +41,7 @@ class ReadMyMindGame:
             f"Attempts: {self.attempts}/{self.max_attempts}\n"
             f"Score: {self.score}"
         )
-def play_turn(self, user_guess):
+    def play_turn(self, user_guess):
         if self.finished:
             raise ValueError("This game has already finished.")
 
@@ -113,7 +113,7 @@ def play_turn(self, user_guess):
             "message": decoded_message
         }
 
-def get_ranked_attempts(self):
+    def get_ranked_attempts(self):
         """Returns the player's guesses ranked by score.
 
         Primary author: Group integration.
