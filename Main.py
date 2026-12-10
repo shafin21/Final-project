@@ -6,8 +6,12 @@ from Abraham import decode_hex_message
 def main():
 
     filename = "secret.txt"
+    score = 0
+    round_number = 1
     
     while True:
+        round_number += 1
+        print(f"\n--- Starting Round {round_number} ---")
 
         create_secret_file(
             "Good job!! You found the secret message.",
@@ -25,6 +29,7 @@ def main():
         while len(guesses) < 3:
 
             guess = input("Enter your guess: ").strip()
+            print(f"Attempt {len(guesses) + 1} of 3")
 
             try:
                 validate_hex(guess)
@@ -37,28 +42,32 @@ def main():
             result = evaluate_guess(guesses, target_hex)
 
             print(result)
+            if guess != target_hex and len(guesses) < 3:
+                print("Hint: Hex uses digits 0-9 and letters A-F, and converts to 4-bit binary.")
 
             if guess == target_hex:
                 message = decode_hex_message(
                     guess, secret_key, filename
                 )
                 print(message)
+                score += 1
+                print(f"Current score: {score}")
                 break
         
         play_again = input(
             "\nWould you like to play again? (yes/no): "
         ).strip().lower()
             
-        if play_again == "yes":
-            print("\nWelcome Back!")
-            continue
+            if play_again == "no":
+                print("\nThanks for playing Read My Mind!")
+                break
 
-        elif play_again == "no":
-            print("\nThanks For Playing!")
-            break
-        else:
-            print("\nInvalid Choice, Shutting Down.")
-            break
+            elif play_again != "yes":
+                print("Welcome Back!")
+                break
+            else:
+                print("\nInvalid Choice, Shutting Down.")
+                break
 
 
 if __name__ == "__main__":
