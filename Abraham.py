@@ -1,39 +1,37 @@
-def decode_hex_message(hex_value, secret_key, filename):
-    """Converts hexadecimal into binary and retrieves a hidden message.
 
-    Args:
-        hex_value (str): The hexadecimal value entered by the user.
-        secret_key (str): The correct binary access key.
-        filename (str): The name of the file containing the message.
+from shafin import load_secret_file
 
-    Returns:
-        str: The hidden message retrieved from the text file.
 
-    Raises:
-        ValueError: If the hexadecimal value is invalid or incorrect.
-        FileNotFoundError: If the text file cannot be found.
+def hex_to_binary(hex_value):
+    """Converts a hexadecimal value into binary.
 
-    Side effects:
-        Reads the text file to retrieve the hidden message.
+    Primary author: Abraham.
+    Technique: List comprehensions.
     """
+    try:
+        binary_value = "".join(
+            [format(int(character, 16), "04b")
+             for character in hex_value.upper()]
+        )
 
-    from hatim import validate_hex
+        return binary_value
 
-    validate_hex(hex_value)
+    except ValueError:
+        raise ValueError("Invalid hexadecimal value.")
 
-    binary_value = ""
 
-    for character in hex_value:
-        binary_digit = bin(int(character, 16))[2:]
-        binary_value += binary_digit.zfill(4)
+def decode_hex_message(hex_value, secret_key, filename="secret.txt"):
+    """Checks the key and retrieves the hidden message.
 
-    if binary_value != secret_key:
-        raise ValueError("Incorrect secret key.")
+    Primary author: Abraham.
+    Technique: Conditional expressions.
+    """
+    binary_value = hex_to_binary(hex_value)
 
-    with open(filename, "r") as file:
-        message = file.read()
-
-    if message == "":
-        return "The secret file is empty."
+    message = (
+        load_secret_file(filename)
+        if binary_value == secret_key
+        else "The key could not decode the message."
+    )
 
     return message
