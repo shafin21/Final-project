@@ -1,0 +1,6 @@
+{
+    "message": "Good job!! You found the secret message.",
+    "max_attempts": 6,
+    "key_length": 4,
+    "secret_filename": "secret.txt"
+}
