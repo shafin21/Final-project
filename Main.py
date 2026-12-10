@@ -23,4 +23,25 @@ def main():
             game_data ["key_length"]
         )
         
-        game = ReadMyMindGame
+        game = ReadMyMindGame(
+            secret_hex,
+            game_data["message"],
+            game_data["max_attempts"],
+            game_data["secret_filename"]
+        )
+
+        print("\nWelcome to Read My Mind!")
+        print("Guess the secret hexadecimal key.")
+
+        print(
+            f"The key contains {game_data['key_length']} digits."
+        )
+
+        print(f"You have {game.max_attempts} attempts.\n")
+
+        while not game.finished:
+
+            print(
+                f"Attempt {game.attempts + 1} "
+                f"of {game.max_attempts}"
+            )
