@@ -1,7 +1,8 @@
 
 """Hatim Gawiesh
 GitHub: WorkingHatim
-Functions: generate_secret_hex, validate_hex, generate_hint
+Functions: generate_secret_hex, validate_hex, generate_hint, 
+generate_smart_hint
 """
 
 import random
