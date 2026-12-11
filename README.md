@@ -45,6 +45,29 @@ finds the unrevealed position where the most different digits
 are still possible, and reveals that one. Returns the hint and
 the position it revealed.
 
+
+shafin.py 
+
+Compress the hidden message and save it to a file. Load the hidden message when
+the player guesses the correct key.
+
+FUNCTION:
+
+compress_message(message) Compresses the message by counting the characters
+repeated next to each other. This helps to shorten the message before saving
+it.
+
+decompress_message (compressed_message) Reads the compressed message and
+converts it back to original by repeating each character as
+many times as stored.
+
+create_secret_file(message, filename = "secret.txt") Compresses the secret 
+message and stores it in a text file. Uses "secret.txt" as the default
+filename, but another filename can be used.
+
+load_secret_file(filename) ' Opens the file and reads the compressed message, 
+decompressing it so that the original hidden message can be shown in-game.
+
 ## How to run
 
 1. Download all project files into the same folder.
