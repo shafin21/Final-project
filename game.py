@@ -9,7 +9,8 @@ from francisca import (
 )
 from hatim import (
     validate_hex,
-    generate_hint
+    generate_hint,
+    generate_smart_hint
 )
 
 class ReadMyMindGame:
@@ -27,6 +28,10 @@ class ReadMyMindGame:
         self.guess_history = []
         self.feedback_history = []
         self.attempt_history = []
+        
+        self.possible_keys = []
+        self.hinted_positions = set()
+        encrypted_message = encrypted_message(message, secret_hex)
         
         create_secret_file(message, filename) 
         
