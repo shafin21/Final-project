@@ -55,5 +55,39 @@ def generate_hint(target_hex):
         f"The last digit is {last}. "
         f"{middle_hint}"
     )
+def generate_smart_hint(possible_keys, target_hex, revealed_positions):
+    """Finds the unrevealed position with the most variation.
 
+    Primary author: Hatim.
+    Technique: Original hint selection algorithm.
+
+    Compares the keys still possible after the player's guesses and
+    reveals the digit from the position whose value is least certain.
+    """
+    best_position = None
+    highest_variation = 1
+
+    for index in range(len(target_hex)):
+
+        if index in revealed_positions:
+            continue
+
+        different_digits = set()
+
+        for key in possible_keys:
+            different_digits.add(key[index])
+
+        if len(different_digits) > highest_variation:
+            highest_variation = len(different_digits)
+            best_position = index
+
+    if best_position is None:
+        return None, None
+
+    hint = (
+        f"The digit at position {best_position + 1} "
+        f"is {target_hex[best_position]}."
+    )
+
+    return hint, best_position
 
