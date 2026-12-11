@@ -59,6 +59,11 @@ def main():
 
             try:
                 result = game.play_turn(user_guess)
+                
+                if result.get("invalid", False):
+                    print("\n" + result["feedback"])
+                    print()
+                    continue
 
                 print("\n" + result["feedback"])
 
@@ -114,4 +119,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
