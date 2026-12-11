@@ -33,19 +33,19 @@ def compress_message(message):
     compressed = []
     count = 1
     for index in range(1, len(message)):
-        if message [index] == message[index - 1]:
+        if message[index] == message[index - 1]:
             count += 1
         else:
             compressed.append(
                 str(count) + ":" + message[index - 1]
             )
-            count =1 
-        
-        compressed.append(
-            str (count) + ":" + message[-1]
-        )
-        
-        return ";".join(compressed)
+            count = 1
+
+    compressed.append(
+        str(count) + ":" + message[-1]
+    )
+
+    return ";".join(compressed)
     
 def decompress_message(compressed_message):
 
