@@ -1,8 +1,15 @@
 def evaluate_guess(user_guess, target_value):
-    """Counts exact and misplaced hexadecimal digits.
+    """Counts exact and misplaced hexadecimal digits in a guess.
+
+    Args:
+        user_guess: Sequence of guessed hexadecimal characters.
+        target_value: Sequence of target hexadecimal characters.
+
+    Returns:
+        dict: Counts of 'exact' and 'misplaced' digits.
 
     Primary author: Francisca.
-    Technique: Original feedback calculation algorithm.
+    Technique: Original algorithm.
     """
     exact = 0
     remaining_guess = []
@@ -29,7 +36,13 @@ def evaluate_guess(user_guess, target_value):
 
 
 def format_feedback(feedback):
-    """Formats the guess results into readable feedback.
+    """Formats exact and misplaced match counts into readable text.
+
+    Args:
+        feedback: Dictionary containing 'exact' and 'misplaced' counts.
+
+    Returns:
+        str: Formatted feedback message for the player.
 
     Primary author: Francisca.
     Technique: F-strings containing expressions.
@@ -44,7 +57,13 @@ def format_feedback(feedback):
 
 
 def rank_attempts(attempt_history):
-    """Ranks guesses from highest score to lowest score.
+    """Sorts past guess attempts from highest to lowest score.
+
+    Args:
+        attempt_history: List of attempt dictionaries with 'score' keys.
+
+    Returns:
+        list: Attempt dictionaries ordered by descending score.
 
     Primary author: Francisca.
     Technique: Key function with sorted().
@@ -59,13 +78,16 @@ def rank_attempts(attempt_history):
 
 
 def find_possible_keys(guess_history, feedback_history):
-    """Finds possible keys that match all previous feedback.
+    """Finds hexadecimal keys consistent with all prior feedback.
+
+    Args:
+        guess_history: List of previous guess sequences.
+        feedback_history: List of feedback dictionaries for each guess.
+
+    Returns:
+        list: Candidate hexadecimal keys matching prior feedback.
 
     Primary author: Francisca.
-    Technique: Original search algorithm.
-
-    The function generates possible hexadecimal keys and removes
-    candidates that do not match the player's previous guesses.
     """
     if not guess_history:
         return []

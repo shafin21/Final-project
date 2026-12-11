@@ -66,7 +66,31 @@ message and stores it in a text file. Uses "secret.txt" as the default
 filename, but another filename can be used.
 
 load_secret_file(filename) ' Opens the file and reads the compressed message, 
-decompressing it so that the original hidden message can be shown in-game.
+decompressing it so that the original hidden message can be shown in-game. 
+
+francisca.py
+Evaluates player guesses against the target key, formats feedback, ranks
+attempts by score, and filters candidate hexadecimal keys against prior
+feedback.
+
+FUNCTIONS:
+
+evaluate_guess(user_guess, target_value)
+Counts exact positional matches and misplaced digits between a guess and
+the target hexadecimal value, returning a dictionary with 'exact' and
+'misplaced' counts.
+
+format_feedback(feedback)
+Formats the exact and misplaced match counts into a readable string for
+the player.
+
+rank_attempts(attempt_history)
+Sorts past guess attempts from highest to lowest score using a key
+function with sorted().
+
+find_possible_keys(guess_history, feedback_history)
+Generates candidate hexadecimal keys and returns those consistent with all
+recorded guesses and feedback.
 
 ## How to run
 
