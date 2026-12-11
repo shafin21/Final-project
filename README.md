@@ -1,3 +1,25 @@
+## Project description
+
+Read My Mind is a text-based guessing game written in Python. The computer
+generates a random four-digit hexadecimal key and encrypts a hidden message
+with it. The player has six attempts to guess the key, getting feedback after
+each guess about how many digits are correct and how many are in the right
+position, along with hints partway through. Guessing the key decrypts the
+message and reveals it.
+
+Main.py
+Starts and runs the game. Loads the settings, creates a game object,
+takes guesses from the player, and prints the results.
+
+game.py
+Contains the ReadMyMindGame class, which holds the game's state and
+connects the functions from all four member files.
+
+game_data.json
+Stores the game settings — the hidden message, number of attempts,
+key length, and the name of the secret file.
+
+
 hatim.py
 
 Generates the random hexadecimal key, checks that player
