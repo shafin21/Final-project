@@ -5,10 +5,19 @@ from hatim import generate_secret_hex
 
 
 def load_game_data(filename="game_data.json"):
-    """Loads game settings from the JSON file.
+    """Loads the game settings from a JSON file.
 
     Primary author: Group integration.
     Technique: None.
+
+    Args:
+        filename (str): path to the settings file.
+            (Default: "game_data.json")
+
+    Returns:
+        dict: the game settings, with keys for the message,
+            the number of attempts, the key length, and the
+            name of the secret file.
     """
     with open(filename, "r", encoding="utf-8") as file:
         game_data = json.load(file)
@@ -21,6 +30,10 @@ def main():
 
     Primary author: Group integration.
     Technique: None.
+
+    Side effects:
+        Reads the settings file, creates the secret message file,
+        prompts the player for input, and prints to stdout.
     """
     game_data = load_game_data()
 
