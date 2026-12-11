@@ -9,7 +9,6 @@ def evaluate_guess(user_guess, target_value):
         dict: Counts of 'exact' and 'misplaced' digits.
 
     Primary author: Francisca.
-    Technique: Original algorithm.
     """
     exact = 0
     remaining_guess = []
@@ -45,7 +44,6 @@ def format_feedback(feedback):
         str: Formatted feedback message for the player.
 
     Primary author: Francisca.
-    Technique: F-strings containing expressions.
     """
     exact = feedback["exact"]
     misplaced = feedback["misplaced"]
@@ -66,7 +64,6 @@ def rank_attempts(attempt_history):
         list: Attempt dictionaries ordered by descending score.
 
     Primary author: Francisca.
-    Technique: Key function with sorted().
     """
     ranked_attempts = sorted(
         attempt_history,
