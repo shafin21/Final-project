@@ -92,6 +92,32 @@ find_possible_keys(guess_history, feedback_history)
 Generates candidate hexadecimal keys and returns those consistent with all
 recorded guesses and feedback.
 
+
+Abraham.py
+
+Converts hexadecimal values into binary, encrypts the hidden message
+with the secret key, and decrypts it when the player guesses correctly.
+
+FUNCTIONS:
+
+hex_to_binary(hex_value)
+Converts a hexadecimal string into its binary form, four bits per
+hexadecimal digit.
+
+encrypt_message(message, secret_hex)
+Encrypts the message by XORing each of its bytes against a byte of
+the key, repeating the key as needed. Returns the result as a
+hexadecimal string.
+
+decrypt_message(encrypted_message, secret_hex)
+Reverses the encryption. XOR is its own inverse, so the same
+operation restores the original text.
+
+decode_hex_message(hex_value, secret_key, filename="secret.txt")
+Checks the player's guess against the secret key and, if it matches,
+reads and decrypts the hidden message. Otherwise returns a message
+saying the key could not decode it.
+
 ## How to run
 
 1. Download all project files into the same folder.
