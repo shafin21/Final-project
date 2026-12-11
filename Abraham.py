@@ -1,4 +1,3 @@
-
 from shafin import load_secret_file
 
 
@@ -31,7 +30,7 @@ def decode_hex_message(hex_value, secret_key, filename="secret.txt"):
 
     message = (
         decrypt_message(load_secret_file(filename), secret_key)
-        if binary_value == secret_key
+        if binary_value == secret_binary
         else "The key could not decode the message."
     )
 
