@@ -31,6 +31,15 @@ def validate_hex(user_input, expected_length=4):
     Primary author: Hatim.
     Technique: Regular expressions.
     """
+    """Args:
+        user_input (str): the guess entered by the player.
+        expected_length (int): how many digits the key has.
+            (Default: 4)
+
+    Returns:
+        bool: True if the input is valid hexadecimal of the
+            expected length, False otherwise.
+    """
     pattern = rf"[0-9A-Fa-f]{{{expected_length}}}"
 
     return re.fullmatch(pattern, user_input) is not None
