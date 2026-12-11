@@ -23,6 +23,47 @@ finds the unrevealed position where the most different digits
 are still possible, and reveals that one. Returns the hint and
 the position it revealed.
 
+## How to run
+
+1. Download all project files into the same folder.
+2. Open that folder in Visual Studio Code.
+3. Open the terminal.
+4. Run:
+
+   python Main.py
+
+The program takes no command-line arguments. It reads its settings from
+game_data.json, which must be in the same folder.
+
+## How to play
+
+The computer picks a random four-digit hexadecimal key — digits 0-9 and
+letters A-F. You get six attempts.
+
+Type a four-character guess at the prompt. Anything that isn't four
+hex characters is rejected and doesn't cost you an attempt.
+
+After each guess you're told:
+
+Correct digits in the correct position — right digit, right slot.
+
+Correct digits in the wrong position — the digit is in the key, but
+somewhere else.
+
+Possible keys remaining — how many of the 65,536 possible keys still
+fit everything you've been told.
+
+Score — 10 points per digit in the right place, 5 per correct digit in
+the wrong place.
+
+You get a hint after your second and fourth guesses.
+
+Guess the key and the hidden message is revealed. Use all six attempts
+and the game shows you what the key was. Either way you'll see your
+guesses ranked by score and be asked if you want to play again.
+
+
+
 SOURCES:
 
 Python random module
