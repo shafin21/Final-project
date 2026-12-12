@@ -118,6 +118,20 @@ Checks the player's guess against the secret key and, if it matches,
 reads and decrypts the hidden message. Otherwise returns a message
 saying the key could not decode it.
 
+
+Group Integration
+
+game.py
+ReadMyMindGame class — Connects the functions from each team member's file and manages the overall game.
+__init__() — Initializes the game settings, player information, and game state.
+__str__() — Displays the current number of attempts and score.
+play_turn() — Processes guesses, updates the game state, calculates scores, and handles feedback and hints.
+get_ranked_attempts() — Connects the attempt history to the ranking function.
+
+Main.py
+main() — Loads the game settings, creates the game instance, and runs the gameplay and replay process.
+if __name__ == "__main__": — Starts the program when Main.py is run directly.
+
 ## How to run
 
 1. Download all project files into the same folder.
